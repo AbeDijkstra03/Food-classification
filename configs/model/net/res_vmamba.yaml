@@ -1,0 +1,2 @@
+_target_: src.models.components.res_vmamba.ResVMamba
+num_classes: 80

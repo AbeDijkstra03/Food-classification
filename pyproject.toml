@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "food_fgvc"
+version = "0.1.0"
+description = "FGVC Food Recognition Pipeline"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "Pillow>=10.3",
+    "torch>=2.4",
+    "torchvision>=0.19",
+    "lightning>=2.4",
+    "hydra-core>=1.3",
+    "omegaconf>=2.3",
+    "mlflow>=3.10",
+    "seaborn>=0.13",
+    "captum>=0.8",
+    "torchmetrics>=1.0",
+]
+
+# For CUDA-enabled PyTorch, install with:
+#   pip install --extra-index-url https://download.pytorch.org/whl/cu124 -e ".[dev]"
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pre-commit>=3.4",
+    "ruff>=0.0.281",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "slow: mark test as slow to run",
+]
+filterwarnings = [
+  # TorchMetrics: expected during fast_dev_run with 1 batch (not all 80 classes present)
+  "ignore:No positive samples in targets:UserWarning",
+  "ignore:Average precision score for one or more classes was `nan`:UserWarning",
+  # Lightning: harmless when calling model.training_step() without a Trainer (unit tests)
+  "ignore:.*self.log.*self.trainer.*reference is not registered:UserWarning",
+  # ModelCheckpoint: checkpoint dir already exists from previous runs
+  "ignore:Checkpoint directory.*exists and is not empty:UserWarning",
+  # PyTorch internal deprecation warnings
+  "ignore:.*LeafSpec.*is deprecated:FutureWarning",
+  # PyTorch memory allocation warnings (Windows)
+  "ignore::UserWarning:torch",
+  # Torch Inductor (torch.compile) warnings on some GPUs
+  "ignore:.*Not enough SMs to use max_autotune_gemm mode:UserWarning",
+  # PyTorch pin_memory internal deprecation (torch >= 2.10)
+  "ignore:.*pin_memory.*is deprecated:DeprecationWarning",
+  "ignore:.*is_pinned.*is deprecated:DeprecationWarning",
+]
+
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

@@ -1,0 +1,8 @@
+# Optimizer settings for the SimpleCNN model.
+# Keep this separate so different models can use different optimizers.
+# Best settings (from notebook grid search):
+# - lr 3e-4
+# - weight_decay 1e-4
+# Use label smoothing and mixup via model configs (fgvc_module or train.yaml). 
+lr: 3e-4
+weight_decay: 1e-4

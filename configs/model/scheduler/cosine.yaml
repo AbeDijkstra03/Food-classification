@@ -1,0 +1,7 @@
+# configs/model/scheduler/cosine.yaml
+_target_: torch.optim.lr_scheduler.CosineAnnealingLR
+T_max: 140 # Default T_max, will be adjusted if possible
+eta_min: 1.0e-6
+interval: epoch
+monitor: val/loss
+frequency: 1

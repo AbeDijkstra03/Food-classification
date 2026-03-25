@@ -1,0 +1,4 @@
+# FE-TResNet AdamW Optimizer Configuration
+target_class: torch.optim.AdamW
+lr: 0.001
+weight_decay: 1e-05

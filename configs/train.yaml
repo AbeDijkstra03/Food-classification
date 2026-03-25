@@ -1,0 +1,70 @@
+# configs/train.yaml
+defaults:
+  - model: fgvc_module
+  - transforms@datamodule.train_transforms: train
+  - transforms@datamodule.val_transforms: val
+  - _self_
+
+hydra:
+  job:
+    chdir: true
+seed: 42
+task_name: "food_recognition_fgvc"
+ckpt_path: null
+
+# Grandmaster Pipeline Knobs
+balanced_loss: true
+# (label_smoothing and mixup_alpha moved to model config)
+
+# best settings from notebook grid search
+# lr + weight decay are set in optimizer config
+
+# Trainer Configuration
+trainer:
+  _target_: lightning.pytorch.Trainer
+  accelerator: "auto"
+  devices: 1
+  max_epochs: 200
+  precision: "16-mixed"
+  limit_train_batches: 1.0
+  limit_val_batches: 1.0
+  accumulate_grad_batches: 1
+  enable_checkpointing: true
+  log_every_n_steps: 10
+  deterministic: false
+  num_sanity_val_steps: 0
+  enable_progress_bar: true
+  enable_model_summary: false
+  fast_dev_run: false
+  gradient_clip_val: 1.0
+  gradient_clip_algorithm: "norm"
+  profiler: "simple"  # default profiler to catch bottlenecks
+
+# Tuner configuration (not passed directly to Trainer constructor)
+tuner:
+  scale_batch_size: "none"  # none|power|binsearch
+  tune_lr: false
+
+# Logger Configuration (MLFlow)
+mlflow:
+  enabled: true
+
+logger:
+  _target_: lightning.pytorch.loggers.MLFlowLogger
+  experiment_name: ${task_name}
+  tracking_uri: "sqlite:///mlflow.db"
+  artifact_location: "file:./mlruns"
+
+# DataModule Configuration
+datamodule:
+  _target_: src.datamodules.food_datamodule.FoodDataModule
+  data_dir: "./data"
+  batch_size: 80
+  num_workers: 6
+  pin_memory: true
+  prefetch_factor: 2
+  val_split: 0.1
+  sample_weights_path: null
+
+demo_output: "outputs/demo_predictions.csv"
+demo_batch_size: 4

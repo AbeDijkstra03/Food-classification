@@ -1,0 +1,10 @@
+# ReduceLROnPlateau Scheduler Configuration
+target_class: torch.optim.lr_scheduler.ReduceLROnPlateau
+mode: min
+factor: 0.1
+patience: 3
+
+# Lightning-specific parameters
+monitor: val/loss
+interval: epoch
+frequency: 3

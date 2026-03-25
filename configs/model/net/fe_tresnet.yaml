@@ -1,0 +1,2 @@
+_target_: src.models.components.fe_tresnet.FETResNet
+num_classes: 80

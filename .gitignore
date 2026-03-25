@@ -1,0 +1,57 @@
+# 1. Python Cache & Build Artifacts
+*__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+food_fgvc.egg-info/
+
+# 2. Environments
+venv/
+
+# 3. Data & Models (Too large for Git)
+data/
+experiments/results/
+checkpoints/
+*.pt
+*.ckpt
+*.h5
+*.csv
+*.jpg
+*.jpeg
+*.png
+*.pkl
+
+# EXCEPT for poster results & assets
+!poster_data/
+!poster_data/*.csv
+!poster_assets/
+!poster_assets/*.jpg
+!poster_assets/*.png
+
+# 4. Experiment Tracking & Logs
+mlruns/
+wandb/
+mlflow.db
+outputs/
+lightning_logs/
+
+# 5. Notebooks
+.ipynb_checkpoints/
+
+# 6. Secrets
+.env
+keys.json
+
+# 7. Temporary logs / artifacts
+*.txt
+*.bak
+*.db*
+tmp/
+find_samples.py
+diagnose_keys.py
+inspect_ckpt.py
+tmp_check.py
+
+# 8. Generated text/log artifacts (kept out of repo)
+logs/

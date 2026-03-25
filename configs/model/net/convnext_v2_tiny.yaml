@@ -1,0 +1,5 @@
+_target_: src.models.components.convnext_v2.ConvNeXtV2Tiny
+num_classes: 80
+depths: [3, 3, 9, 3]
+dims: [96, 192, 384, 768]
+drop_path_rate: 0.2

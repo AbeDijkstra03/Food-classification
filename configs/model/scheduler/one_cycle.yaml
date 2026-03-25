@@ -1,0 +1,12 @@
+# OneCycleLR Scheduler Configuration
+target_class: torch.optim.lr_scheduler.OneCycleLR
+max_lr: 0.003
+total_steps: 1000 # placeholder
+pct_start: 0.3
+div_factor: 25.0
+final_div_factor: 1000.0
+
+# Lightning-specific parameters
+interval: step
+monitor: val/loss
+frequency: 1

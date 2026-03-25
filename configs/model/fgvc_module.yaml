@@ -1,0 +1,19 @@
+defaults:
+  - net: convnext_v2_tiny
+  - optimizer: cnn_adamw
+  - scheduler: cosine
+
+_target_: src.models.fgvc_module.FGVCModule
+_recursive_: False
+# Optimizer config is now a separate group so each model can pick its own settings.
+# This keeps the model definition separate from training hyperparameters.
+# The optimizer dict is provided by the defaults (e.g. `optimizer/cnn_adamw.yaml`).
+
+# Scheduler configuration is moved to the defaults list above.
+
+num_classes: 80
+label_smoothing: 0.1
+mixup_alpha: 0.2
+cutmix_alpha: 1.0
+focal_gamma: 2.0 # Higher values (e.g. 2.0) give more weight to "hard" samples
+class_weights: null
